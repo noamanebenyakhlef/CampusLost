@@ -1,0 +1,53 @@
+@model CampusLost.Models.ObjetSignale
+@{
+    ViewData["Title"] = "Détails de l'objet";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">@Model.NomObjet</h4>
+                <span class="badge @(Model.Statut == "Restitué" ? "bg-success" : "bg-warning text-dark") fs-6">
+                    @Model.Statut
+                </span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Identifiant</dt>
+                    <dd class="col-sm-8">#@Model.Id</dd>
+
+                    <dt class="col-sm-4">Type de déclaration</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge @(Model.TypeDeclaration == "Perdu" ? "bg-danger" : "bg-info text-dark")">
+                            @Model.TypeDeclaration
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-4">Catégorie</dt>
+                    <dd class="col-sm-8">@Model.Categorie</dd>
+
+                    <dt class="col-sm-4">Lieu sur le campus</dt>
+                    <dd class="col-sm-8">@Model.Lieu</dd>
+
+                    <dt class="col-sm-4">Date de signalement</dt>
+                    <dd class="col-sm-8">@Model.DateSignalement.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Contact</dt>
+                    <dd class="col-sm-8">@Model.Contact</dd>
+
+                    <dt class="col-sm-4">Description</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Description) ? "Aucune description fournie." : Model.Description)</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+                @if (Model.Statut == "En attente")
+                {
+                    <a asp-action="Restituer" asp-route-id="@Model.Id" class="btn btn-success">Marquer comme restitué</a>
+                }
+                <a asp-action="Index" class="btn btn-outline-secondary ms-auto">Retour à la liste</a>
+            </div>
+        </div>
+    </div>
+</div>

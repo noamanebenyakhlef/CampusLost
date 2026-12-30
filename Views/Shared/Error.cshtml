@@ -1,0 +1,13 @@
+@model CampusLost.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Erreur";
+}
+
+<h1 class="text-danger">Erreur</h1>
+<h4 class="text-muted">Une erreur s'est produite lors du traitement de votre requête.</h4>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>ID de la requête :</strong> <code>@Model.RequestId</code></p>
+}
+<a asp-controller="Objet" asp-action="Index" class="btn btn-primary mt-2">Retour à l'accueil</a>

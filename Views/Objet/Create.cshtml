@@ -1,0 +1,72 @@
+@model CampusLost.Models.ObjetSignale
+@{
+    ViewData["Title"] = "Nouvelle déclaration";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Nouvelle déclaration d'objet</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="NomObjet" class="form-label"></label>
+                        <input asp-for="NomObjet" class="form-control" placeholder="Ex : Clés USB SanDisk, Carte étudiante..." />
+                        <span asp-validation-for="NomObjet" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TypeDeclaration" class="form-label"></label>
+                            <select asp-for="TypeDeclaration" asp-items="ViewBag.Types" class="form-select"></select>
+                            <span asp-validation-for="TypeDeclaration" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Categorie" class="form-label"></label>
+                            <select asp-for="Categorie" asp-items="ViewBag.Categories" class="form-select"></select>
+                            <span asp-validation-for="Categorie" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Lieu" class="form-label"></label>
+                            <input asp-for="Lieu" class="form-control" placeholder="Ex : Salle B12, Bibliothèque..." />
+                            <span asp-validation-for="Lieu" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DateSignalement" class="form-label"></label>
+                            <input asp-for="DateSignalement" type="date" class="form-control" />
+                            <span asp-validation-for="DateSignalement" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Contact" class="form-label"></label>
+                        <input asp-for="Contact" class="form-control" placeholder="Email ou numéro de téléphone" />
+                        <span asp-validation-for="Contact" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Couleur, marque, signe distinctif..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

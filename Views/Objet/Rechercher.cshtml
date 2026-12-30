@@ -1,0 +1,106 @@
+@model List<CampusLost.Models.ObjetSignale>
+@{
+    ViewData["Title"] = "Rechercher et filtrer";
+}
+
+<h2 class="mb-3">Recherche multicritères (LINQ)</h2>
+
+<form asp-action="Rechercher" method="get" class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Mot-clé (nom ou lieu)</label>
+                <input type="text" name="motCle" value="@ViewBag.MotCle" class="form-control" placeholder="Ex : Clés, B12..." />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Type</label>
+                <select name="type" class="form-select">
+                    <option value="">Tous</option>
+                    <option value="Perdu" selected="@(ViewBag.Type == "Perdu")">Perdu</option>
+                    <option value="Trouvé" selected="@(ViewBag.Type == "Trouvé")">Trouvé</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Catégorie</label>
+                <select name="categorie" class="form-select">
+                    <option value="">Toutes</option>
+                    @foreach (Microsoft.AspNetCore.Mvc.Rendering.SelectListItem cat in ViewBag.Categories)
+                    {
+                        <option value="@cat.Value" selected="@(ViewBag.Categorie == cat.Value)">@cat.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Trier par</label>
+                <select name="tri" class="form-select">
+                    <option value="dateDesc" selected="@(ViewBag.Tri == "dateDesc")">Plus récents</option>
+                    <option value="dateAsc" selected="@(ViewBag.Tri == "dateAsc")">Plus anciens</option>
+                    <option value="nom" selected="@(ViewBag.Tri == "nom")">Nom</option>
+                    <option value="categorie" selected="@(ViewBag.Tri == "categorie")">Catégorie</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div class="form-check mb-2">
+                    <input type="checkbox" class="form-check-input" name="enAttenteUniquement" value="true" id="enAttente" checked="@(ViewBag.EnAttenteUniquement == true)" />
+                    <label class="form-check-label" for="enAttente">En attente uniquement</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<p class="text-muted"><strong>@Model.Count</strong> résultat(s) trouvé(s).</p>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Objet</th>
+                    <th>Type</th>
+                    <th>Catégorie</th>
+                    <th>Lieu</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">Aucun objet ne correspond à vos critères.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.NomObjet</td>
+                            <td>
+                                <span class="badge @(item.TypeDeclaration == "Perdu" ? "bg-danger" : "bg-info text-dark")">
+                                    @item.TypeDeclaration
+                                </span>
+                            </td>
+                            <td>@item.Categorie</td>
+                            <td>@item.Lieu</td>
+                            <td>@item.DateSignalement.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <span class="badge @(item.Statut == "Restitué" ? "bg-success" : "bg-warning text-dark")">
+                                    @item.Statut
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Détails</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-outline-secondary">Retour au tableau de bord</a>

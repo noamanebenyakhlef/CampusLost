@@ -1,0 +1,117 @@
+@model List<CampusLost.Models.ObjetSignale>
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="mb-0">Objets perdus et trouvés</h2>
+    <div>
+        <a asp-action="Rechercher" class="btn btn-outline-secondary me-2">Rechercher / Filtrer</a>
+        <a asp-action="Create" class="btn btn-primary">+ Nouvelle déclaration</a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+    </div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center border-0 shadow-sm border-start border-4 border-primary">
+            <div class="card-body">
+                <div class="text-muted small">Total déclarés</div>
+                <div class="fs-2 fw-bold text-primary">@ViewBag.Total</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center border-0 shadow-sm border-start border-4 border-danger">
+            <div class="card-body">
+                <div class="text-muted small">Perdus en attente</div>
+                <div class="fs-2 fw-bold text-danger">@ViewBag.PerdusEnAttente</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center border-0 shadow-sm border-start border-4 border-warning">
+            <div class="card-body">
+                <div class="text-muted small">Trouvés en attente</div>
+                <div class="fs-2 fw-bold text-warning">@ViewBag.TrouvesEnAttente</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center border-0 shadow-sm border-start border-4 border-success">
+            <div class="card-body">
+                <div class="text-muted small">Restitués</div>
+                <div class="fs-2 fw-bold text-success">@ViewBag.Restitues</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Objet</th>
+                    <th>Type</th>
+                    <th>Catégorie</th>
+                    <th>Lieu</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">
+                            Aucune déclaration enregistrée pour le moment. Cliquez sur <strong>+ Nouvelle déclaration</strong> pour commencer.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td class="fw-semibold">@item.NomObjet</td>
+                            <td>
+                                <span class="badge @(item.TypeDeclaration == "Perdu" ? "bg-danger" : "bg-info text-dark")">
+                                    @item.TypeDeclaration
+                                </span>
+                            </td>
+                            <td>@item.Categorie</td>
+                            <td>@item.Lieu</td>
+                            <td>@item.DateSignalement.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <span class="badge @(item.Statut == "Restitué" ? "bg-success" : "bg-warning text-dark")">
+                                    @item.Statut
+                                </span>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Détails</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Modifier</a>
+                                @if (item.Statut == "En attente")
+                                {
+                                    <a asp-action="Restituer" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success">Restituer</a>
+                                }
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Confirmer la suppression de cette déclaration ?');">Supprimer</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
