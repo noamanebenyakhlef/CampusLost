@@ -14,7 +14,7 @@ Application web **ASP.NET Core MVC (.NET 8)** connectée à **SQL Server** via *
 ## Lancer le projet
 1. Cloner le dépôt :
    ```bash
-   git clone https://github.com/VOTRE_PSEUDO/CampusLost.git
+   git clone https://github.com/noamanebenyakhlef/CampusLost.git
    cd CampusLost
    ```
 2. Ouvrir `CampusLost.sln` dans **Visual Studio** (ou rester dans le terminal).
